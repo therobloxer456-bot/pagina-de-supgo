@@ -1,0 +1,6 @@
+{
+  "name": "Suppgo",
+  "description": "Plataforma de gestión de compras y abastecimiento para restaurantes y negocios gastronómicos. Comprá mejor y ahorrá en proveedores.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

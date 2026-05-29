@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suppgo - Compras y Abastecimiento para Restaurantes</title>
+  
+  <!-- Font Imports -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;605;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              green: '#38a169',
+              orange: '#ed8936',
+              emeraldHover: '#059669',
+              orangeHover: '#dd6b20',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fafbfc;
+      color: #1f2937;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/20 selection:text-emerald-900">
+
+  <!-- ================= NAV BAR ================= -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 py-3.5 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      
+      <!-- Suppgo Premium Logo -->
+      <a href="#" class="flex items-center gap-1.5 group select-none relative">
+        <div class="relative flex items-center">
+          <!-- Chef Hat decoration -->
+          <div class="absolute -top-5 -left-1 transform -rotate-12 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:-rotate-8">
+            <i data-lucide="chef-hat" class="w-6 h-6 text-gray-800 fill-white stroke-[1.8]"></i>
+            <div class="absolute -bottom-0.5 left-1 w-4 h-1 bg-brand-orange/80 rounded-full blur-[0.5px]"></div>
+          </div>
+          <span class="font-display font-bold text-2xl tracking-normal text-gray-800 pt-1 pl-4 ml-1">
+            supp<span class="text-brand-orange">go</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-1 ml-0.5 bg-green-50 px-1.5 py-0.5 rounded-full border border-green-100">
+          <i data-lucide="clipboard-check" class="w-5 h-5 text-brand-green stroke-[2.2]"></i>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#por-que-suppgo" class="text-sm font-medium text-gray-600 hover:text-brand-green transition-colors py-1.5">Por Qué</a>
+        <a href="#como-funciona" class="text-sm font-medium text-gray-600 hover:text-brand-green transition-colors py-1.5">Cómo Funciona</a>
+        <a href="#simulador" class="text-sm font-medium text-gray-600 hover:text-brand-green transition-colors py-1.5">Simulador</a>
+        <a href="#beneficios" class="text-sm font-medium text-gray-600 hover:text-brand-green transition-colors py-1.5">Beneficios</a>
+        <a href="#contacto" class="text-sm font-medium text-gray-600 hover:text-brand-green transition-colors py-1.5">Contacto</a>
+      </div>
+
+      <!-- Call To Actions -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#" class="text-sm font-semibold text-gray-700 hover:text-brand-green transition-colors px-4 py-2">Soporte</a>
+        <a href="#simulador" class="flex items-center gap-1.5 bg-brand-green text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md hover:bg-emerald-600 hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+          Registrar Restaurante
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-600 hover:text-brand-green transition-colors focus:outline-none" aria-label="Abrir menú">
+        <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-white border-b border-gray-100 shadow-xl py-6 px-6 flex flex-col gap-4">
+      <a href="#por-que-suppgo" onclick="toggleMobileMenu()" class="text-base font-semibold text-gray-700 hover:text-brand-green transition-colors py-2 border-b border-gray-50">Por Qué</a>
+      <a href="#como-funciona" onclick="toggleMobileMenu()" class="text-base font-semibold text-gray-700 hover:text-brand-green transition-colors py-2 border-b border-gray-50">Cómo Funciona</a>
+      <a href="#simulador" onclick="toggleMobileMenu()" class="text-base font-semibold text-gray-700 hover:text-brand-green transition-colors py-2 border-b border-gray-50">Simulador de Stock</a>
+      <a href="#beneficios" onclick="toggleMobileMenu()" class="text-base font-semibold text-gray-700 hover:text-brand-green transition-colors py-2 border-b border-gray-50">Beneficios</a>
+      <a href="#contacto" onclick="toggleMobileMenu()" class="text-base font-semibold text-gray-700 hover:text-brand-green transition-colors py-2 border-b border-gray-50">Contacto</a>
+      <div class="flex flex-col gap-3 pt-4">
+        <a href="#" class="text-center text-sm font-semibold text-gray-700 hover:text-brand-green py-2.5 transition-colors border border-gray-200 rounded-xl">Soporte Ventas</a>
+        <a href="#simulador" onclick="toggleMobileMenu()" class="text-center bg-brand-green text-white text-sm font-semibold py-3 rounded-xl shadow-md hover:bg-emerald-600 transition-all">Registrar mi Restaurante</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-gradient-to-b from-green-50/40 via-white to-white border-b border-gray-50">
+    <div class="absolute top-0 right-0 -z-10 w-[600px] h-[600px] bg-green-100/30 rounded-full blur-[140px] translate-x-1/3 -translate-y-1/3"></div>
+    <div class="absolute top-1/2 left-0 -z-10 w-[500px] h-[500px] bg-orange-100/20 rounded-full blur-[120px] -translate-x-1/2"></div>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left side text -->
+      <div class="lg:col-span-7 flex flex-col gap-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 self-center lg:self-start bg-green-50 border border-green-100 px-3.5 py-1.5 rounded-full shadow-xs text-xs font-semibold text-brand-green">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 animate-pulse"></i>
+          <span>Abastecimiento Inteligente Gastronómico</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 leading-[1.1]">
+          Comprá mejor. <br />
+          <span class="bg-gradient-to-r from-brand-orange to-amber-500 bg-clip-text text-transparent">Ganá más dinero.</span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-gray-600 max-w-2xl leading-relaxed">
+          Conectá tu negocio gastronómico con todos tus proveedores desde un solo lugar. Digitalizá tus pedidos, automatizá tu stock mínimo de seguridad y eliminá los dolores de cabeza de las compras diarias.
+        </p>
+
+        <!-- Quick highlights -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 py-2 text-left">
+          <div class="bg-white border border-gray-100 p-3 rounded-xl flex items-center gap-2 shadow-xs hover:border-green-200 transition-all">
+            <span class="text-lg">⏱️</span>
+            <span class="text-xs font-semibold text-gray-700">Ahorrá tiempo</span>
+          </div>
+          <div class="bg-white border border-gray-100 p-3 rounded-xl flex items-center gap-2 shadow-xs hover:border-green-200 transition-all">
+            <span class="text-lg">💰</span>
+            <span class="text-xs font-semibold text-gray-700">Mejorá tus costos</span>
+          </div>
+          <div class="bg-white border border-gray-100 p-3 rounded-xl flex items-center gap-2 shadow-xs hover:border-green-200 transition-all">
+            <span class="text-lg">📈</span>
+            <span class="text-xs font-semibold text-gray-700">Tomá decisiones</span>
+          </div>
+          <div class="bg-white border border-gray-100 p-3 rounded-xl flex items-center gap-2 shadow-xs hover:border-green-200 transition-all">
+            <span class="text-lg">✅</span>
+            <span class="text-xs font-semibold text-gray-700">Proveedores VIP</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-4 pt-4 justify-center lg:justify-start">
+          <a href="#simulador" class="w-full sm:w-auto text-center px-8 py-4 bg-brand-orange text-white font-bold rounded-2xl shadow-lg shadow-orange-500/20 hover:bg-orange-600 hover:shadow-orange-500/35 active:scale-98 transition-all flex items-center justify-center gap-2">
+            Registrá tu Restaurante
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+          <a href="#como-funciona" class="w-full sm:w-auto text-center px-8 py-4 bg-white text-gray-800 border border-gray-255 hover:border-brand-green hover:text-brand-green font-bold rounded-2xl hover:shadow-md transition-all flex items-center justify-center gap-2">
+            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            Ver cómo funciona
+          </a>
+        </div>
+
+        <div class="pt-6 flex flex-wrap items-center gap-2 lg:gap-3 justify-center lg:justify-start text-gray-500 text-xs font-medium">
+          <span>Pensado para bares, bodegones, cafeterías y locales de comida rápida ·</span>
+          <span class="inline-flex items-center gap-1 text-brand-green font-bold bg-green-50 px-2 py-0.5 rounded-sm">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> 100% cloud-ready
+          </span>
+        </div>
+      </div>
+
+      <!-- Right side: Device Mockup -->
+      <div class="lg:col-span-5 flex justify-center relative">
+        <div class="relative z-10 w-full max-w-[320px]">
+          <div class="absolute inset-x-0 -top-6 -bottom-6 bg-gradient-to-tr from-brand-green/10 via-brand-orange/10 to-teal-500/10 rounded-[48px] blur-2xl transform rotate-3"></div>
+
+          <!-- Smartphone Shell -->
+          <div class="relative bg-neutral-900 rounded-[44px] p-3 shadow-2xl border-4 border-neutral-800 transition-all duration-500 hover:scale-[1.01]">
+            <div class="absolute top-4 left-1/2 transform -translate-x-1/2 w-28 h-5 bg-neutral-950 rounded-2xl flex items-center justify-center gap-1.5 z-20">
+              <div class="w-12 h-1 bg-neutral-800 rounded-full"></div>
+              <div class="w-2.5 h-2.5 bg-neutral-800 rounded-full"></div>
+            </div>
+
+            <!-- Inside Mockup -->
+            <div class="bg-[#FAFBFD] rounded-[34px] min-h-[520px] pt-10 pb-6 px-4 flex flex-col justify-between overflow-hidden relative">
+              <div>
+                <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-3">
+                  <div class="flex items-center gap-1.5">
+                    <div class="w-7 h-7 rounded-lg bg-green-100 flex items-center justify-center font-display font-black text-brand-green text-xs">S</div>
+                    <div>
+                      <span class="block text-[11px] text-gray-400 font-semibold">Compras Gastronómicas</span>
+                      <span class="block text-xs font-bold text-gray-800 -mt-0.5">La Bistró Suppgo</span>
+                    </div>
+                  </div>
+                  <span class="bg-orange-50 border border-orange-100 px-2 py-0.5 rounded-full text-[9px] font-bold text-brand-orange">En Línea</span>
+                </div>
+
+                <h3 class="text-sm font-extrabold text-gray-800 mb-1 flex items-center justify-between">
+                  <span>Lista de Pedidos</span>
+                  <span class="text-[10px] font-medium text-gray-400">Faltante Sugerido</span>
+                </h3>
+
+                <!-- Switch tabs inside mock -->
+                <div class="grid grid-cols-3 gap-1 mb-4 bg-gray-100/80 p-0.5 rounded-lg text-[10px] font-semibold text-center text-gray-500">
+                  <button onclick="switchMockTab('Afluentes')" id="tab-btn-Afluentes" class="py-1.5 rounded-md transition-all bg-white text-gray-800 shadow-xs font-bold">Afluentes</button>
+                  <button onclick="switchMockTab('Gallot')" id="tab-btn-Gallot" class="py-1.5 rounded-md transition-all">Gallot</button>
+                  <button onclick="switchMockTab('Limpieza')" id="tab-btn-Limpieza" class="py-1.5 rounded-md transition-all">Limpieza</button>
+                </div>
+
+                <!-- Products area -->
+                <div id="mock-product-list" class="space-y-2 mb-3">
+                  <!-- Generated by JS -->
+                </div>
+
+                <div class="bg-gray-50 border border-gray-100 p-2 rounded-xl text-[9px] text-gray-500 flex items-center justify-between">
+                  <span>Proveedor sugerido: <strong id="mock-supplier-name">Afluentes S.A.</strong></span>
+                  <span class="text-brand-green font-bold">Entrega: 24 hs</span>
+                </div>
+              </div>
+
+              <!-- Button CTA Inside Mock -->
+              <div class="mt-4">
+                <button onclick="sendMockOrder()" id="mock-cta-btn" class="w-full bg-brand-green text-white font-bold text-xs py-3.5 rounded-xl shadow-md hover:bg-emerald-600 transition-all flex items-center justify-center gap-1.5">
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                  FALTAR PEDIDO CON UN CLICK
+                </button>
+                <div id="mock-success-alert" class="hidden bg-green-500 text-white rounded-xl py-3 px-3 flex flex-col items-center justify-center gap-1 text-center shadow-lg">
+                  <i data-lucide="check-circle-2" class="w-6 h-6 animate-bounce"></i>
+                  <div>
+                    <span class="block text-xs font-bold">¡Pedido Enviado!</span>
+                    <span class="text-[9px] text-green-100">Proveedores notificados vía WhatsApp</span>
+                  </div>
+                </div>
+                <span class="block text-center text-[9px] text-gray-400 mt-2">*Costos comparados y pre-negociados</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating details -->
+          <div class="absolute top-1/3 -left-12 bg-white/95 border border-gray-100 p-3 rounded-2xl shadow-xl flex items-center gap-2.5 animate-float select-none">
+            <div class="w-9 h-9 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center font-bold text-lg">📈</div>
+            <div>
+              <span class="block text-[10px] text-gray-400 font-semibold leading-none">Ahorro Promedio</span>
+              <span class="block text-xs font-extrabold text-neutral-800 mt-0.5">22% en Proveedores</span>
+            </div>
+          </div>
+
+          <div class="absolute bottom-8 -right-8 bg-white/95 border border-gray-100 p-2.5 rounded-2xl shadow-xl flex items-center gap-2 animate-float [animation-delay:2s] select-none">
+            <span class="text-wrap">✅</span>
+            <div>
+              <span class="block text-[10px] text-gray-400 font-semibold leading-none">Proveedores</span>
+              <span class="text-xs font-bold text-neutral-800">100% Auditados</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= WHATSAPP PAIN SECTION ================= -->
+  <section id="por-que-suppgo" class="py-20 bg-white border-y border-gray-100 relative scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-sm font-extrabold text-brand-green tracking-wider uppercase bg-green-50 px-3 py-1 rounded-full">
+          Adiós al Caos Remitente
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mt-4 leading-tight">
+          Menos WhatsApp. <br />
+          <span class="text-brand-green">Más control de tu dinero.</span>
+        </h2>
+        <p class="text-gray-600 text-lg mt-4 font-medium">
+          El 65% de los errores de compra en gastronomía se provocan por chats cruzados u olvidos en WhatsApp a altas horas de la madrugada. Suppgo centraliza todo sin fricciones operativas.
+        </p>
+      </div>
+
+      <!-- Comparative layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        
+        <!-- Left: WhatsApp Chaos -->
+        <div class="bg-rose-50/40 border border-rose-100 rounded-3xl p-6 md:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-4 right-4 bg-rose-50 px-3 py-1 rounded-full text-[10px] font-bold text-rose-600 border border-rose-100">CÓMO ESTÁS HOY</div>
+          
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 rounded-full bg-rose-100 flex items-center justify-center text-rose-600">
+                <i data-lucide="phone-off" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-extrabold text-gray-800 text-lg">Caos de Mensajes Cruzados</h3>
+                <p class="text-xs text-rose-700 font-medium">Dolores de cabeza garantizados en cada pedido</p>
+              </div>
+            </div>
+
+            <!-- Chats -->
+            <div class="space-y-3.5 mb-8">
+              <div class="bg-white border border-gray-100 rounded-2xl p-3.5 shadow-xs max-w-[85%]">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-[10px] font-bold text-rose-500">Proveedor Afluentes</span>
+                  <span class="text-[8px] text-gray-400">01:45 AM</span>
+                </div>
+                <div class="flex items-center gap-2 bg-gray-50 p-2 rounded-xl">
+                  <button class="w-5 h-5 rounded-full bg-rose-100 text-rose-500 flex items-center justify-center text-[8px]">▶</button>
+                  <div class="h-1 flex-1 bg-gray-200 rounded-full overflow-hidden flex items-center">
+                    <div class="w-1/3 h-full bg-rose-400"></div>
+                  </div>
+                  <span class="text-[9px] text-gray-500 font-mono">01:52</span>
+                </div>
+                <p class="text-[10px] text-gray-400 italic mt-1.5">"Te dejaba este audio con los precios nuevos... tomá nota porque subió el tomate..."</p>
+              </div>
+
+              <div class="bg-white border border-gray-100 rounded-2xl p-3.5 shadow-xs max-w-[85%] ml-auto text-right">
+                <div class="flex items-center justify-end gap-2 mb-1">
+                  <span class="text-[8px] text-gray-400">02:10 AM</span>
+                  <span class="text-[10px] font-bold text-gray-600">Comprador</span>
+                </div>
+                <p class="text-xs text-gray-700">"Hola che, entregame mañana las papas porque si no me quedo sin stock al mediodía."</p>
+              </div>
+
+              <div class="bg-white border border-gray-100 rounded-2xl p-3.5 shadow-xs max-w-[85%] border-l-4 border-l-amber-500">
+                <div class="flex items-center gap-2 mb-1 bg-amber-50 px-2 py-0.5 rounded text-[9px] text-amber-700 font-bold w-fit">
+                  <i data-lucide="alert-circle" class="w-3 h-3"></i> Sin Stock
+                </div>
+                <p class="text-xs text-gray-750">"Disculpa genio, no me quedó aceite de 10 litros. Te mando bidones chicos de 2 litros pero sale más caro..."</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-rose-100/60 pt-6 mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-gray-600 font-medium">
+            <div class="flex items-start gap-2">
+              <span class="text-rose-500 font-bold">✕</span>
+              <span><strong>Horas perdidas:</strong> Transcribir audios, comparar con remitos mojados o rotos de cocina.</span>
+            </div>
+            <div className="flex items-start gap-2">
+              <span class="text-rose-500 font-bold">✕</span>
+              <span><strong>Olvidos fatales:</strong> Quedarte sin ingredientes en pleno fin de semana por un chat no leído.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Suppgo Way -->
+        <div class="bg-emerald-50/40 border border-emerald-100 rounded-3xl p-6 md:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-4 right-4 bg-emerald-100 px-3 py-1 rounded-full text-[10px] font-bold text-emerald-700 border border-emerald-200">CON SUPPGO</div>
+
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-brand-green">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-extrabold text-gray-800 text-lg">Centralización e Inteligencia</h3>
+                <p class="text-xs text-brand-green font-semibold">Trazabilidad plena, control de mermas y ahorro directo</p>
+              </div>
+            </div>
+
+            <div class="space-y-3.5 mb-8">
+              <div class="bg-white border border-emerald-100 rounded-2xl p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-green"></i> Orden Detallada #1042
+                  </span>
+                  <span class="bg-green-100 text-brand-green px-2 py-0.5 rounded-full text-[9px] font-bold">Recibido & Confirmado</span>
+                </div>
+                <div class="space-y-1.5 border-t border-gray-100 pt-2 text-xs">
+                  <div class="flex justify-between text-gray-600">
+                    <span>Tomate Perita (6 cajones)</span>
+                    <span class="font-medium text-gray-800">$25,200</span>
+                  </div>
+                  <div class="flex justify-between text-gray-600">
+                    <span>Aceite Girasol (2 bidones)</span>
+                    <span class="font-medium text-gray-800">$37,000</span>
+                  </div>
+                  <div class="flex justify-between text-gray-600 border-t border-dashed border-gray-100 pt-1.5 font-bold text-brand-green">
+                    <span>Total Neto (Ahorraste +$12,400)</span>
+                    <span>$62,200</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white border border-emerald-100 rounded-2xl p-3 shadow-sm flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-2 h-2 rounded-full bg-brand-green animate-ping"></div>
+                  <div>
+                    <span class="block text-[10px] text-gray-400 font-semibold leading-none">Notificación Integrada</span>
+                    <span class="text-xs font-bold text-gray-800">Proveedores notificados vía automatizada</span>
+                  </div>
+                </div>
+                <span class="text-[10px] text-brand-green bg-green-50 px-2 py-0.5 rounded-full font-bold">WhatsApp OK</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-emerald-100/60 pt-6 mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-gray-600 font-medium font-sans">
+            <div class="flex items-start gap-2">
+              <span class="text-brand-green font-bold">✓</span>
+              <span><strong>Consolidado Fácil:</strong> Unificas pedidos listos en 1 click según el stock mínimo ideal de tu cocina.</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="text-brand-green font-bold">✓</span>
+              <span><strong>Historias Claras:</strong> Historial contable transparente para evitar subas camufladas de precios.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section id="como-funciona" class="py-20 bg-white border-b border-gray-100 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-sm font-extrabold text-brand-green bg-green-50 px-3.5 py-1 rounded-full uppercase tracking-wider">
+          Flujo de Trabajo Simplificado
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-gray-950 mt-4 leading-tight">
+          Del faltante al pedido en segundos
+        </h2>
+        <p class="text-gray-500 mt-4 leading-relaxed font-semibold">
+          Conectamos proveedores y cocinas de manera moderna para erradicar procesos manuales ineficientes.
+        </p>
+      </div>
+
+      <!-- Steps Timeline Layout -->
+      <div class="relative border-l-2 border-gray-100 pl-4 md:pl-8 ml-2 md:ml-12 space-y-12 max-w-4xl mx-auto">
+        
+        <!-- Step 1 -->
+        <div class="relative group">
+          <div class="absolute -left-[27px] md:-left-[43px] top-1.5 w-10 h-10 md:w-14 md:h-14 bg-white border-2 border-gray-100 rounded-full flex items-center justify-center font-display font-black text-sm md:text-lg text-gray-400 group-hover:border-brand-green group-hover:text-brand-green group-hover:bg-green-50 transition-all shadow-xs">1</div>
+          <div class="bg-white border border-gray-100/90 p-6 rounded-2xl md:rounded-3xl hover:border-gray-200 hover:shadow-lg transition-all">
+            <span class="text-[10px] font-bold tracking-wider text-gray-400 uppercase bg-gray-50 px-2.5 py-1 rounded-md">Paso 1 · Catálogos Listos</span>
+            <h3 class="font-display font-extrabold text-lg md:text-xl text-gray-900 mt-2">El proveedor carga su catálogo y precios</h3>
+            <p class="text-sm md:text-base text-gray-600 mt-2 leading-relaxed">
+              Los proveedores autorizados de tu zona cargan sus productos con precios vigentes, unidades de venta, mermas de stock y ofertas especiales actualizadas a diario.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative group">
+          <div class="absolute -left-[27px] md:-left-[43px] top-1.5 w-10 h-10 md:w-14 md:h-14 bg-white border-2 border-gray-100 rounded-full flex items-center justify-center font-display font-black text-sm md:text-lg text-gray-400 group-hover:border-brand-green group-hover:text-brand-green group-hover:bg-green-50 transition-all shadow-xs">2</div>
+          <div class="bg-white border border-gray-100/90 p-6 rounded-2xl md:rounded-3xl hover:border-gray-200 hover:shadow-lg transition-all">
+            <span class="text-[10px] font-bold tracking-wider text-gray-400 uppercase bg-gray-50 px-2.5 py-1 rounded-md">Paso 2 · Stock de Seguridad</span>
+            <h3 class="font-display font-extrabold text-lg md:text-xl text-gray-900 mt-2">Cargás los parámetros de tu cocina</h3>
+            <p class="text-sm md:text-base text-gray-600 mt-2 leading-relaxed">
+              Establecés cuál es el stock mínimo que necesitás para funcionar cómodo y tu stock actual para ingredientes críticos (frutas, carnes, aceites, harina).
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative group">
+          <div class="absolute -left-[27px] md:-left-[43px] top-1.5 w-10 h-10 md:w-14 md:h-14 bg-white border-2 border-gray-100 rounded-full flex items-center justify-center font-display font-black text-sm md:text-lg text-gray-400 group-hover:border-brand-green group-hover:text-brand-green group-hover:bg-green-50 transition-all shadow-xs">3</div>
+          <div class="bg-white border border-gray-100/90 p-6 rounded-2xl md:rounded-3xl hover:border-gray-200 hover:shadow-lg transition-all">
+            <span class="text-[10px] font-bold tracking-wider text-gray-400 uppercase bg-gray-50 px-2.5 py-1 rounded-md">Paso 3 · Detección Inteligente</span>
+            <h3 class="font-display font-extrabold text-lg md:text-xl text-gray-900 mt-2">Detección automática de faltantes</h3>
+            <p class="text-sm md:text-base text-gray-600 mt-2 leading-relaxed">
+              El algoritmo de Suppgo detecta instantáneamente qué productos están en falta respecto a tu stock mínimo de seguridad y arma el borrador del pedido ideal.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="relative group">
+          <div class="absolute -left-[27px] md:-left-[43px] top-1.5 w-10 h-10 md:w-14 md:h-14 bg-white border-2 border-gray-100 rounded-full flex items-center justify-center font-display font-black text-sm md:text-lg text-gray-400 group-hover:border-brand-green group-hover:text-brand-green group-hover:bg-green-50 transition-all shadow-xs">4</div>
+          <div class="bg-white border border-gray-100/90 p-6 rounded-2xl md:rounded-3xl hover:border-gray-200 hover:shadow-lg transition-all">
+            <span class="text-[10px] font-bold tracking-wider text-gray-400 uppercase bg-gray-50 px-2.5 py-1 rounded-md">Paso 4 · Orden Consolidada</span>
+            <h3 class="font-display font-extrabold text-lg md:text-xl text-gray-900 mt-2">Consolidas y distribuís en un click</h3>
+            <p class="text-sm md:text-base text-gray-600 mt-2 leading-relaxed">
+              Aceptás el pedido, elegís proveedores más económicos recomendados por Suppgo y envías la orden estructurada limpia directo a sus WhatsApps.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE SIMULATOR ================= -->
+  <section id="simulador" class="py-20 bg-[#FAFBFD] scroll-mt-16 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-sm font-extrabold text-brand-orange bg-orange-50 px-3 py-1 rounded-full uppercase tracking-wider">
+          Panel de Simulación Interactiva
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-gray-950 mt-3 tracking-tight">
+          Simulador de Stock & Cotizaciones
+        </h2>
+        <p class="text-gray-600 mt-4 leading-relaxed font-semibold">
+          Viví la experiencia. Modificá los niveles de comida en las bodegas usando los botones de suma y resta, y mirá cómo Suppgo calcula tu orden de reabastecimiento inteligente y tus potenciales ahorros en tiempo real.
+        </p>
+      </div>
+
+      <!-- Grid for Simulator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left panel - Inventory controllers -->
+        <div class="lg:col-span-7 bg-white p-6 md:p-8 rounded-3xl border border-gray-100 shadow-md">
+          <div class="flex items-center justify-between pb-4 border-b border-gray-100 mb-6">
+            <div>
+              <h3 class="font-display font-extrabold text-gray-800 text-lg">Tu Almacén Gastronómico</h3>
+              <p class="text-xs text-gray-400 font-sans">Simulá las mermas o consumos de tu local</p>
+            </div>
+            <button onclick="resetSimulator()" class="flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-brand-green px-3 py-1.5 bg-gray-50 hover:bg-green-50 rounded-lg border border-gray-100 transition-all">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              Reiniciar Simulador
+            </button>
+          </div>
+
+          <!-- Interactive Rows -->
+          <div class="space-y-6" id="simulator-rows-container">
+            <!-- Populated via Javascript dynamically to support state -->
+          </div>
+        </div>
+
+        <!-- Right panel - Orders & Cost Savings calculated -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="bg-white border border-gray-100 rounded-3xl p-6 md:p-8 shadow-md relative overflow-hidden flex flex-col justify-between min-h-[420px]">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-brand-green/5 rounded-full blur-xl translate-x-1/3 -translate-y-1/3"></div>
+
+            <div>
+              <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-4">
+                <div>
+                  <span class="block text-[10px] text-gray-400 font-extrabold uppercase leading-none">CÁLCULO ACTIVO</span>
+                  <h3 class="font-display font-extrabold text-gray-850 text-base mt-1">Sugerencia de Reposición</h3>
+                </div>
+                <div class="bg-green-50 border border-green-100 text-brand-green px-2.5 py-1 rounded-md text-xs font-bold font-sans">
+                  Suppgo Engine
+                </div>
+              </div>
+
+              <!-- Order items -->
+              <div id="simulated-orders-container" class="space-y-3.5 max-h-[220px] overflow-y-auto mb-4 pr-1">
+                <!-- Javascript populated -->
+              </div>
+
+              <!-- Financial calculations -->
+              <div class="border-t border-dashed border-gray-200 pt-4 space-y-2">
+                <div class="flex justify-between items-center text-xs text-gray-500">
+                  <span>Costo Cotizado Preferencial:</span>
+                  <span class="font-bold text-gray-800" id="preferred-cost-text">$0</span>
+                </div>
+                <div class="flex justify-between items-center text-xs text-brand-green bg-green-50/50 p-2 rounded-xl border border-green-100/40">
+                  <span class="font-semibold flex items-center gap-1">
+                    <i data-lucide="landmark" class="w-3.5 h-3.5"></i> Ahorro Promedio Obtenido:
+                  </span>
+                  <span class="font-extrabold" id="average-savings-text">$0</span>
+                </div>
+                <div class="flex justify-between items-center text-xs text-amber-700 bg-amber-50/50 p-2 rounded-xl border border-amber-100/40">
+                  <span class="font-semibold">Ahorro vs Intermediarios:</span>
+                  <span class="font-extrabold" id="expensive-savings-text">$0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Export simulation CTA -->
+            <div class="pt-4 border-t border-gray-100 mt-4">
+              <button onclick="triggerExportAlert()" id="simulator-export-btn" class="w-full bg-brand-green text-white font-bold text-xs py-3.5 rounded-xl shadow-md hover:bg-emerald-600 transition-all flex items-center justify-center gap-2">
+                <span>EXPORTAR REQUERIMIENTOS</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <span class="block text-center text-[9.5px] text-gray-400 mt-2.5">
+                Al usar catálogos agrupados, tu restaurante compra entre un <strong>12% y un 25% más barato</strong>.
+              </span>
+            </div>
+          </div>
+
+          <!-- Alert for successful export simulation -->
+          <div id="export-success-alert" class="hidden bg-emerald-950 text-white p-5 rounded-2xl border border-emerald-800 shadow-xl transition-all duration-300">
+            <div class="flex items-start gap-3">
+              <div class="bg-brand-green text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0">✓</div>
+              <div>
+                <h4 class="text-xs font-bold">¡Excelente! Exportación Simulada</h4>
+                <p class="text-[10.5px] text-green-200 mt-1 leading-normal">
+                  En el software real de <strong>Suppgo</strong>, esta orden agrupada se divide al instante en PDFs individuales para cada distribuidor y se guarda en tu panel contable para control de egresos.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BENTO BENEFITS ================= -->
+  <section id="beneficios" class="py-20 bg-white border-b border-gray-100 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-sm font-extrabold text-brand-green bg-green-50 px-3 py-1 rounded-full uppercase tracking-wider">
+          ¿Por qué migrar a Suppgo?
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-gray-950 mt-4 leading-tight">
+          Diseñado para erradicar los dolores de tu cocina
+        </h2>
+        <p class="text-gray-500 mt-4 leading-relaxed font-semibold">
+          Abastecer tu bar o restaurante no debería ser una pesadilla contable. Retomá el mando operativo con datos reales.
+        </p>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Benefit 1 -->
+        <div class="p-6 border border-gray-100 rounded-3xl hover:border-gray-200 hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col justify-between border-l-4 border-l-brand-green bg-emerald-50/5">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[9px] font-extrabold tracking-wider text-brand-green bg-green-50 px-2 py-0.5 rounded-sm">FINANZAS & AHORRO</span>
+              <div class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-gray-800">
+                <i data-lucide="landmark" class="w-4.5 h-4.5"></i>
+              </div>
+            </div>
+            <h3 class="font-display font-extrabold text-gray-905 text-lg leading-tight">Ahorro promedio del 15% al 25%</h3>
+            <p class="text-sm text-gray-650 mt-3 leading-relaxed">
+              Comprás unificados al precio real del día. Al centralizar los catálogos de competencia, elegís siempre la opción más barata por ingrediente sin perder horas regateando.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-gray-50 text-neutral-400 text-xs font-semibold">Operación Optimizada ✔</div>
+        </div>
+
+        <!-- Benefit 2 -->
+        <div class="p-6 border border-gray-100 rounded-3xl hover:border-gray-200 hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col justify-between border-l-4 border-l-brand-orange bg-orange-50/5">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[9px] font-extrabold tracking-wider text-brand-orange bg-orange-50 px-2 py-0.5 rounded-sm">SEGURIDAD OPERATIVA</span>
+              <div class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-gray-800">
+                <i data-lucide="shield-alert" class="w-4.5 h-4.5"></i>
+              </div>
+            </div>
+            <h3 class="font-display font-extrabold text-gray-905 text-lg leading-tight">Auditoría de Subas Silenciosas</h3>
+            <p class="text-sm text-gray-650 mt-3 leading-relaxed">
+              ¿Precios sorpresa en los remitos que nunca cargás al Excel? El algoritmo de Suppgo registra cada orden y te avisa visualmente si un distribuidor te aumentó un insumo sin avisar.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-gray-50 text-neutral-400 text-xs font-semibold">Trazabilidad en Remitos ✔</div>
+        </div>
+
+        <!-- Benefit 3 -->
+        <div class="p-6 border border-gray-100 rounded-3xl hover:border-gray-200 hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col justify-between border-l-4 border-l-blue-500 bg-blue-50/5">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[9px] font-extrabold tracking-wider text-blue-500 bg-blue-50 px-2 py-0.5 rounded-sm">GESTIÓN DE PERSONAL</span>
+              <div class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-gray-800">
+                <i data-lucide="users" class="w-4.5 h-4.5"></i>
+              </div>
+            </div>
+            <h3 class="font-display font-extrabold text-gray-905 text-lg leading-tight">División de Roles Claros</h3>
+            <p class="text-sm text-gray-650 mt-3 leading-relaxed">
+              Asigná tareas seguras: Tus barmans o ayudantes cargan las existencias del stock, los jefes de cocina consolidan faltantes y administración aprueba presupuestos en un flujo seguro.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-gray-50 text-neutral-400 text-xs font-semibold">Cero fugas de mercadería ✔</div>
+        </div>
+
+      </div>
+
+      <!-- Stats section -->
+      <div class="mt-16 bg-gray-50/50 border border-gray-100 p-6 rounded-3xl grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+        <div>
+          <span class="block font-display font-black text-3xl md:text-4xl text-brand-green">90%</span>
+          <span class="block text-xs text-gray-500 font-bold uppercase mt-1">Tiempo de Gestión Salvado</span>
+        </div>
+        <div class="border-y sm:border-y-0 sm:border-x border-gray-250 py-4 sm:py-0">
+          <span class="block font-display font-black text-3xl md:text-4xl text-brand-orange">18%</span>
+          <span class="block text-xs text-gray-500 font-bold uppercase mt-1">Ahorro promedio de Costo</span>
+        </div>
+        <div>
+          <span class="block font-display font-black text-3xl md:text-4xl text-emerald-700">0%</span>
+          <span class="block text-xs text-gray-500 font-bold uppercase mt-1">Olvidos o Errores de Compras</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FOOTER / CTA ================= -->
+  <footer id="contacto" class="bg-neutral-900 text-white pt-20 pb-8 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      
+      <!-- Premium Orange Banner inside Footer -->
+      <div class="bg-gradient-to-r from-brand-orange to-amber-500 rounded-3xl p-8 md:p-12 mb-16 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl text-center lg:text-left relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
+        <div class="max-w-xl">
+          <span class="text-[11px] font-extrabold text-neutral-900 bg-white px-3 py-1 rounded-full uppercase">COMIENZO SIN COMPROMISO</span>
+          <h3 class="font-display font-black text-white text-3xl md:text-4xl mt-4 leading-tight">¿Listo para cambiar tus compras para siempre?</h3>
+          <p class="text-orange-50 text-sm md:text-base mt-2 font-medium">Emparejá hoy mismo tu cocina con tus proveedores favoritos sin costo. No requerimos tarjeta de crédito.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0 z-10">
+          <a href="#simulador" class="w-full sm:w-auto text-center bg-white text-brand-orange hover:bg-gray-50 font-bold text-sm px-8 py-4 rounded-xl shadow-lg transition-all">Registrar Restaurante</a>
+          <a href="mailto:suppgo@suppgo.com" class="w-full sm:w-auto text-center border border-white/40 text-white hover:bg-white/10 font-bold text-sm px-6 py-4 rounded-xl transition-all flex items-center justify-center gap-2">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            Escribir a Soporte
+          </a>
+        </div>
+      </div>
+
+      <!-- Links Column grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-12 border-b border-neutral-800">
+        
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="flex items-center gap-1.5 select-none">
+            <span class="font-display font-bold text-2xl tracking-normal text-white">supp<span class="text-brand-orange">go</span></span>
+          </div>
+          <p class="text-xs md:text-sm text-neutral-400 leading-relaxed font-sans">
+            Suppgo es el primer motor de compras unificado para rubros gastronómicos de latinoamérica. 
+            Ayudamos a gerentes, administrativos, barmans y chefs a consolidar sus compras de abasto basándonos de forma limpia en el stock mínimo inteligente.
+          </p>
+          <div class="space-y-2 text-xs md:text-sm text-neutral-300 font-medium">
+            <a href="mailto:suppgo@suppgo.com" class="flex items-center gap-2.5 hover:text-brand-green transition-colors w-fit">
+              <i data-lucide="mail" class="w-4 h-4 text-brand-orange"></i>
+              <span>suppgo@suppgo.com</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-4">
+          <h4 class="text-xs font-black uppercase tracking-widest text-brand-orange">Aeronavegación</h4>
+          <div class="grid grid-cols-1 gap-2 text-xs md:text-sm text-neutral-400">
+            <a href="#" class="hover:text-white transition-colors">Inicio</a>
+            <a href="#por-que-suppgo" class="hover:text-white transition-colors">Por Qué Elegirnos</a>
+            <a href="#como-funciona" class="hover:text-white transition-colors">Cómo Funciona</a>
+            <a href="#simulador" class="hover:text-white transition-colors">Simulador Gastro</a>
+            <a href="#beneficios" class="hover:text-white transition-colors">Beneficios de Ahorro</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <h4 class="text-xs font-black uppercase tracking-widest text-brand-orange">Novedades del Mercado</h4>
+          <p class="text-xs text-neutral-400 leading-relaxed">Suscribite para recibir análisis de precios mayoristas de frutas y abastos de forma semanal y limpia.</p>
+          <div class="flex gap-2">
+            <input type="email" placeholder="tu@restaurant.com" class="bg-neutral-800 border border-neutral-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-brand-green flex-1 transition-colors">
+            <button onclick="alert('¡Gracias por suscribirte al boletín de Suppgo!')" class="bg-brand-green hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0">Sumarme</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Legal and bottom copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <span>© <span id="current-year"></span> Suppgo Technologies Inc. Todos los derechos reservados.</span>
+        <div class="flex items-center gap-4">
+          <a href="#" class="hover:text-neutral-300 transition-colors">Términos de Servicio</a>
+          <a href="#" class="hover:text-neutral-300 transition-colors">Políticas de Privacidad</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // Set Year dynamically
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Toggle menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Interactive Hero Phone code
+    const mockItems = {
+      Afluentes: [
+        { name: 'Cajón Tomate Perita', qty: 3, unit: 'cajones', price: '$4,200/u' },
+        { name: 'Papa Negra Lavada', qty: 5, unit: 'bolsas', price: '$1,900/u' },
+      ],
+      Gallot: [
+        { name: 'Aceite de Girasol 10L', qty: 2, unit: 'bidones', price: '$18,500/u' },
+        { name: 'Harina 0000 Chacabuco', qty: 10, unit: 'paquetes', price: '$650/u' },
+      ],
+      Limpieza: [
+        { name: 'Detergente Profesional 5L', qty: 2, unit: 'bidones', price: '$4,800/u' },
+        { name: 'Lavandina Concentrada 5L', qty: 3, unit: 'bidones', price: '$2,100/u' },
+      ]
+    };
+
+    let activeMockTab = 'Afluentes';
+
+    function switchMockTab(tabName) {
+      activeMockTab = tabName;
+      
+      // Update Tab Styles
+      ['Afluentes', 'Gallot', 'Limpieza'].forEach(tab => {
+        const btn = document.getElementById(`tab-btn-${tab}`);
+        if(tab === tabName) {
+          btn.className = "py-1.5 rounded-md transition-all bg-white text-gray-800 shadow-xs font-bold border-b border-gray-100";
+        } else {
+          btn.className = "py-1.5 rounded-md transition-all text-gray-500 font-semibold hover:text-gray-800";
+        }
+      });
+
+      // Update provider name label
+      document.getElementById('mock-supplier-name').innerText = tabName === 'Afluentes' ? 'Afluentes S.A.' : (tabName === 'Gallot' ? 'Gallot Hermanos' : 'Limpieza Express');
+
+      renderMockProducts();
+    }
+
+    function renderMockProducts() {
+      const parent = document.getElementById('mock-product-list');
+      parent.innerHTML = '';
+      
+      const items = mockItems[activeMockTab];
+      items.forEach(item => {
+        const div = document.createElement('div');
+        div.className = "bg-white border border-gray-100 p-2.5 rounded-xl shadow-xs flex items-center justify-between transition-all hover:border-green-100";
+        div.innerHTML = `
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-md bg-amber-50 flex items-center justify-center text-xs">📦</div>
+            <div>
+              <span class="block text-xs font-bold text-gray-800 leading-tight">${item.name}</span>
+              <span class="block text-[9px] text-gray-400">Sugerido según límites de stock</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="block text-[10px] font-extrabold text-brand-green bg-green-50 px-1.5 py-0.5 rounded">${item.qty} ${item.unit}</span>
+            <span class="block text-[8px] text-gray-405 mt-0.5">${item.price}</span>
+          </div>
+        `;
+        parent.appendChild(div);
+      });
+    }
+
+    function sendMockOrder() {
+      const btn = document.getElementById('mock-cta-btn');
+      const alertDiv = document.getElementById('mock-success-alert');
+      
+      btn.classList.add('hidden');
+      alertDiv.classList.remove('hidden');
+
+      setTimeout(() => {
+        alertDiv.classList.add('hidden');
+        btn.classList.remove('hidden');
+      }, 4000);
+    }
+
+
+    // INTERACTIVE STOCK SIMULATOR STATE DATA
+    let simulatedIngredients = [
+      { id: 'tomato', name: 'Tomate Perita (cajón)', unit: 'cajones', stockActual: 4, stockMinimo: 10, category: 'verdura', preferredSupplier: 'Afluentes S.A.' },
+      { id: 'potato', name: 'Papa Negra Lavada (bolsa)', unit: 'bolsas', stockActual: 12, stockMinimo: 8, category: 'verdura', preferredSupplier: 'Gallot Hermanos' },
+      { id: 'oil', name: 'Aceite de Girasol (bidón 10L)', unit: 'bidones', stockActual: 2, stockMinimo: 6, category: 'almacen', preferredSupplier: 'Mayorista Central' },
+      { id: 'detergent', name: 'Detergente Profesional (5L)', unit: 'bidones', stockActual: 1, stockMinimo: 4, category: 'limpieza', preferredSupplier: 'Distribuidora Litoral' }
+    ];
+
+    const marketRates = {
+      tomato: { preferred: 4200, average: 4900, expensive: 5400 },
+      potato: { preferred: 1900, average: 2350, expensive: 2700 },
+      oil: { preferred: 18500, average: 21500, expensive: 24200 },
+      detergent: { preferred: 4800, average: 5600, expensive: 6300 },
+    };
+
+    function resetSimulator() {
+      simulatedIngredients = [
+        { id: 'tomato', name: 'Tomate Perita (cajón)', unit: 'cajones', stockActual: 4, stockMinimo: 10, category: 'verdura', preferredSupplier: 'Afluentes S.A.' },
+        { id: 'potato', name: 'Papa Negra Lavada (bolsa)', unit: 'bolsas', stockActual: 12, stockMinimo: 8, category: 'verdura', preferredSupplier: 'Gallot Hermanos' },
+        { id: 'oil', name: 'Aceite de Girasol (bidón 10L)', unit: 'bidones', stockActual: 2, stockMinimo: 6, category: 'almacen', preferredSupplier: 'Mayorista Central' },
+        { id: 'detergent', name: 'Detergente Profesional (5L)', unit: 'bidones', stockActual: 1, stockMinimo: 4, category: 'limpieza', preferredSupplier: 'Distribuidora Litoral' }
+      ];
+      renderSimulator();
+    }
+
+    function changeStock(id, factor) {
+      const idx = simulatedIngredients.findIndex(x => x.id === id);
+      if(idx !== -1) {
+        simulatedIngredients[idx].stockActual = Math.max(0, simulatedIngredients[idx].stockActual + factor);
+        renderSimulator();
+      }
+    }
+
+    function changeMin(id, factor) {
+      const idx = simulatedIngredients.findIndex(x => x.id === id);
+      if(idx !== -1) {
+        simulatedIngredients[idx].stockMinimo = Math.max(0, simulatedIngredients[idx].stockMinimo + factor);
+        renderSimulator();
+      }
+    }
+
+    function renderSimulator() {
+      const container = document.getElementById('simulator-rows-container');
+      container.innerHTML = '';
+
+      let orderItems = [];
+      let totalPreferred = 0;
+      let totalSavingsAvg = 0;
+      let totalSavingsExp = 0;
+
+      simulatedIngredients.forEach(item => {
+        const diff = item.stockMinimo - item.stockActual;
+        const isUnder = diff > 0;
+        
+        // Populate controller row
+        const div = document.createElement('div');
+        div.className = `p-4 rounded-2xl border transition-all ${
+          isUnder 
+            ? 'bg-rose-50/10 border-rose-100' 
+            : 'bg-emerald-50/10 border-emerald-100'
+        }`;
+
+        div.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="block font-bold text-gray-800 text-sm md:text-base">${item.name}</span>
+              <span class="text-[11px] text-gray-400 font-medium font-sans">Sugerido por defecto: <strong>${item.preferredSupplier}</strong></span>
+            </div>
+            
+            ${isUnder 
+              ? `<span class="inline-flex items-center gap-1.5 bg-rose-50 text-rose-600 px-3 py-1 rounded-full text-xs font-bold border border-rose-100 w-fit">
+                    <i data-lucide="alert-triangle" class="w-3.5 h-3.5 shrink-0"></i> Faltan ${diff} ${item.unit}
+                 </span>`
+              : `<span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full text-xs font-bold border border-emerald-100 w-fit">
+                    <i data-lucide="check" class="w-3.5 h-3.5 shrink-0"></i> Stock Saludable (OK)
+                 </span>`
+            }
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-gray-100/50">
+            <div class="flex items-center justify-between bg-white border border-gray-100 p-2 rounded-xl">
+              <span class="text-xs font-semibold text-gray-600 pl-2">Stock Actual:</span>
+              <div class="flex items-center gap-2">
+                <button onclick="changeStock('${item.id}', -1)" class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-gray-700 hover:bg-gray-100 hover:text-rose-500 font-bold border border-gray-100 transition-all">-</button>
+                <span class="font-mono text-sm font-bold text-gray-900 w-8 text-center">${item.stockActual}</span>
+                <button onclick="changeStock('${item.id}', 1)" class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-gray-700 hover:bg-gray-100 hover:text-brand-green font-bold border border-gray-100 transition-all">+</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-white border border-gray-100 p-2 rounded-xl">
+              <span class="text-xs font-semibold text-gray-600 pl-2">Stock Mínimo:</span>
+              <div class="flex items-center gap-2">
+                <button onclick="changeMin('${item.id}', -1)" class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-gray-700 hover:bg-gray-100 hover:text-rose-500 font-bold border border-gray-100 transition-all">-</button>
+                <span class="font-mono text-sm font-bold text-gray-900 w-8 text-center">${item.stockMinimo}</span>
+                <button onclick="changeMin('${item.id}', 1)" class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-gray-700 hover:bg-gray-100 hover:text-brand-green font-bold border border-gray-100 transition-all">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(div);
+
+        // Calculate ordering
+        if(isUnder) {
+          const rates = marketRates[item.id];
+          const preferredCost = diff * rates.preferred;
+          const averageCost = diff * rates.average;
+          const expensiveCost = diff * rates.expensive;
+          const savingsVsAvg = averageCost - preferredCost;
+          const savingsVsExp = expensiveCost - preferredCost;
+
+          totalPreferred += preferredCost;
+          totalSavingsAvg += savingsVsAvg;
+          totalSavingsExp += savingsVsExp;
+
+          orderItems.push({
+            name: item.name,
+            needed: diff,
+            unit: item.unit,
+            singlePreferred: rates.preferred,
+            preferredCost,
+            savingsVsExp
+          });
+        }
+      });
+
+      // Update right panel
+      const ordersContainer = document.getElementById('simulated-orders-container');
+      ordersContainer.innerHTML = '';
+
+      if(orderItems.length === 0) {
+        ordersContainer.innerHTML = `
+          <div class="py-12 text-center flex flex-col items-center justify-center gap-4">
+            <div class="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-500 text-3xl animate-pulse">🎉</div>
+            <div>
+              <span class="block font-bold text-gray-800 text-base">¡Stock perfectamente al día!</span>
+              <p class="text-xs text-gray-500 max-w-xs mt-1.5 leading-relaxed font-sans">
+                No hay productos caídos por debajo de tu nivel de stock mínimo de seguridad. La cocina está completamente abastecida.
+              </p>
+            </div>
+          </div>
+        `;
+        document.getElementById('simulator-export-btn').disabled = true;
+        document.getElementById('simulator-export-btn').className = "w-full bg-gray-100 text-gray-400 font-semibold text-xs py-3.5 rounded-xl cursor-not-allowed flex items-center justify-center gap-2";
+      } else {
+        orderItems.forEach(item => {
+          const div = document.createElement('div');
+          div.className = "flex items-center justify-between bg-gray-50/50 p-2.5 rounded-xl border border-gray-100";
+          div.innerHTML = `
+            <div>
+              <span class="block text-xs font-bold text-gray-800">${item.name}</span>
+              <span class="block text-[10px] text-gray-400 font-medium font-sans">Faltan: ${item.needed} ${item.unit} x $${item.singlePreferred.toLocaleString('es-AR')}/u</span>
+            </div>
+            <div class="text-right">
+              <span class="block text-xs font-black text-gray-900">$${item.preferredCost.toLocaleString('es-AR')}</span>
+              <span class="block text-[9px] text-brand-green font-bold leading-none mt-0.5">Ahorro: +$${item.savingsVsExp.toLocaleString('es-AR')}</span>
+            </div>
+          `;
+          ordersContainer.appendChild(div);
+        });
+        document.getElementById('simulator-export-btn').disabled = false;
+        document.getElementById('simulator-export-btn').className = "w-full bg-brand-green text-white font-bold text-xs py-3.5 rounded-xl shadow-md hover:bg-emerald-600 transition-all flex items-center justify-center gap-2 cursor-pointer";
+      }
+
+      // Update calculations texts
+      document.getElementById('preferred-cost-text').innerText = `$${totalPreferred.toLocaleString('es-AR')}`;
+      document.getElementById('average-savings-text').innerText = `$${totalSavingsAvg.toLocaleString('es-AR')}`;
+      document.getElementById('expensive-savings-text').innerText = `$${totalSavingsExp.toLocaleString('es-AR')}`;
+
+      // Live recreate lucide icons in dynamically loaded elements
+      lucide.createIcons();
+    }
+
+    function triggerExportAlert() {
+      const alertDiv = document.getElementById('export-success-alert');
+      alertDiv.classList.remove('hidden');
+      setTimeout(() => {
+        alertDiv.classList.add('hidden');
+      }, 5500);
+    }
+
+    // Initialize scripts
+    switchMockTab('Afluentes');
+    resetSimulator();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
